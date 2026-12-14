@@ -1,0 +1,99 @@
+<!-- Gerado por `python -m shelscape.comparar` a partir de descricao.md e series.npz. Não edite este arquivo. -->
+# Tentativa 4b — M1 reescrito em Python
+
+## 1. O que é
+
+O mesmo modelo da tentativa 4, com as mesmas regras e os mesmos parâmetros, reescrito em Python ([motor.py](../../src/shelscape/motor.py)). Não é uma ideia nova: é a **base de comparação** para quem for testar mudanças em Python, que roda em dois minutos e não precisa do NetLogo.
+
+## 2. O que muda em relação à tentativa de origem
+
+| Ponto | Na tentativa 4 | Nesta tentativa | Por quê |
+|---|---|---|---|
+| Linguagem | NetLogo | Python | Rodar rápido e sem instalar o NetLogo |
+| Regras e parâmetros | M1 | Os mesmos | É uma reescrita, não uma mudança |
+
+## 3. O que esperávamos
+
+Os mesmos resultados da tentativa 4, a menos das diferenças de sorteio entre os dois programas.
+
+## 4. Resultado
+
+**Nota: 9,7.** Zero seria igual ao artigo; 22,3 é a nota de quem finge que a enchente não aconteceu. A tentativa de origem (4 · M1) teve 8,8.
+
+Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas desta tentativa. A faixa azul clara vai da menor à maior rodada.
+
+### Figura 11 do artigo: médias de todos os trabalhadores
+
+![Figura 11 do artigo: médias de todos os trabalhadores](figuras/fig11.png)
+
+### Figura 11 do artigo: vilas e cidades em separado
+
+![Figura 11 do artigo: vilas e cidades em separado](figuras/fig11_vilas_cidades.png)
+
+### Figura 12 do artigo: renda e consumo em cinco faixas de renda
+
+![Figura 12 do artigo: renda e consumo em cinco faixas de renda](figuras/fig12.png)
+
+### Figura 13 do artigo: pessoas migrando, por direção
+
+![Figura 13 do artigo: pessoas migrando, por direção](figuras/fig13.png)
+
+### Distância a cada gráfico do artigo
+
+Em % da altura do eixo do gráfico. Quanto menor, mais perto do artigo.
+
+| Gráfico do artigo | Sem enchente (régua) | Origem: 4 · M1 | Esta tentativa |
+|---|---:|---:|---:|
+| Fig. 11a · Renda | 38,7 | 11,7 | 12,1 |
+| Fig. 11b · Consumo de alimento | 49,7 | 13,3 | 13,5 |
+| Fig. 11c · Preço do alimento | 25,7 | 20,9 | 21,2 |
+| Fig. 11d · População rural | 37,5 | 15,6 | 15,7 |
+| Fig. 11e · Consumo pago com poupança | 22,2 | 5,4 | 5,6 |
+| Fig. 11f · Trabalhadores com fome | 27,6 | 9,8 | 13,3 |
+| Fig. 11g · Renda poupada | 44,0 | 11,7 | 12,3 |
+| Fig. 11h · Poupança acumulada | 52,9 | 4,3 | 4,2 |
+| Fig. 12a · Renda por faixa | 21,6 | 8,0 | 9,9 |
+| Fig. 12b · Consumo por faixa | 21,7 | 7,5 | 9,4 |
+| Fig. 13 · Migração | 7,9 | 7,1 | 7,1 |
+| **Nota (média das três figuras)** | 22,3 | 8,8 | 9,7 |
+
+## 5. Marcos da crise
+
+| Indicador | Artigo de 2014 | Origem: 4 · M1 | Esta tentativa |
+|---|---:|---:|---:|
+| Consumo antes, kcal por dia | 2.603 | 2.782 | 2.781 |
+| Pessoas com fome antes, % | 4,1 | 2,2 | 0,3 |
+| População rural antes, % | 75,1 | 75,0 | 74,9 |
+| Poupança antes, em dias de renda | 166,5 | 159,6 | 160,9 |
+| Renda poupada antes, % | 7,4 | 7,4 | 7,5 |
+| Dias até o consumo médio ficar abaixo de 1.730 kcal | 139 | 89 | 95 |
+| Dias até a poupança cair a um décimo | 383 | 397 | 377 |
+| Consumo mínimo, kcal por dia | 919 | 1.061 | 1.063 |
+| Dia do consumo mínimo | 420 | 387 | 385 |
+| Pico de pessoas com fome, % | 86,1 | 82,6 | 85,3 |
+| Dia do pico de fome | 480 | 513 | 499 |
+| Fome média em 3,08 anos, % | 32,0 | 36,9 | 42,4 |
+| Queda máxima da renda, % | 58,8 | 52,8 | 52,8 |
+| Alta máxima do preço, % | 60,1 | 101,4 | 102,5 |
+| População rural mínima, % | 43,9 | 54,5 | 53,4 |
+| Pico de migração, % | 4,0 | 3,1 | 3,1 |
+| Migração média em 3,08 anos, % | 0,9 | 0,3 | 0,3 |
+
+
+## 6. O que melhorou e o que continuou errado
+
+**Quase igual à tentativa 4, com uma diferença na contagem da fome.**
+
+- **Consumo, renda, preço, poupança e migração coincidem.** O consumo mínimo é de 1.063 kcal, contra 1.061 no NetLogo.
+- **A fome média sai mais alta** (42% contra 37% em três anos), e por isso a nota é 9,7 e não 8,8. O consumo médio é quase o mesmo nos dois programas; o que muda é quantas pessoas ficam logo abaixo ou logo acima de 1.730 kcal. Muitos trabalhadores ficam a menos de 1 kcal do corte, e a contagem de "com fome" é sensível a isso.
+
+**O que isso significa para tentativas novas.** Uma mudança testada em Python deve ser comparada com esta tentativa, e não com a 4. Comparar com a 4 misturaria o efeito da mudança com o da troca de programa.
+
+## 7. Como reproduzir
+
+```
+python tentativas/04b_m1_em_python/rodar.py
+python -m shelscape.comparar tentativas/04b_m1_em_python
+```
+
+Dez rodadas (sementes 100 a 109), cerca de dois minutos.

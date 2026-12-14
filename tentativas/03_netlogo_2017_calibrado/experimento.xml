@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE experiments SYSTEM "behaviorspace.dtd">
+<experiments>
+  <experiment name="c5_ref_herdado_r720_batch" repetitions="10" runMetricsEveryStep="true">
+    <setup>random-seed (behaviorspace-run-number - 1 + 100)
+setup</setup>
+    <go>go</go>
+    <timeLimit steps="3600" />
+    <metric>count workers</metric>
+    <metric>count workers with [current-location = "village"]</metric>
+    <metric>count workers with [current-location = "city"]</metric>
+    <metric>count workers with [status? = "working"]</metric>
+    <metric>count workers with [status? = "migrating"]</metric>
+    <metric>count workers with [status? = "migrating" and direction? = "vc"]</metric>
+    <metric>count workers with [status? = "migrating" and direction? = "vv"]</metric>
+    <metric>count workers with [status? = "migrating" and direction? = "cv"]</metric>
+    <metric>count workers with [status? = "migrating" and direction? = "cc"]</metric>
+    <metric>mean [income] of workers</metric>
+    <metric>ifelse-value (any? workers with [current-location = "village"]) [mean [income] of workers with [current-location = "village"]] [0]</metric>
+    <metric>ifelse-value (any? workers with [current-location = "city"]) [mean [income] of workers with [current-location = "city"]] [0]</metric>
+    <metric>ifelse-value (any? workers with [status? = "working"]) [mean [income] of workers with [status? = "working"]] [0]</metric>
+    <metric>mean [wheat-consumption] of workers</metric>
+    <metric>ifelse-value (any? workers with [current-location = "village"]) [mean [wheat-consumption] of workers with [current-location = "village"]] [0]</metric>
+    <metric>ifelse-value (any? workers with [current-location = "city"]) [mean [wheat-consumption] of workers with [current-location = "city"]] [0]</metric>
+    <metric>mean [wheat-price] of nodes with [market? = true]</metric>
+    <metric>mean [wheat-price] of nodes with [market? = true and current-location = "village"]</metric>
+    <metric>mean [wheat-price] of nodes with [market? = true and current-location = "city"]</metric>
+    <metric>mean [goods-price] of nodes with [market? = true]</metric>
+    <metric>sum [savetransfer] of workers</metric>
+    <metric>sum [incfood] of workers</metric>
+    <metric>sum [incsave] of workers</metric>
+    <metric>sum [income] of workers</metric>
+    <metric>ifelse-value (any? workers with [current-location = "village"]) [sum [savetransfer] of workers with [current-location = "village"]] [0]</metric>
+    <metric>ifelse-value (any? workers with [current-location = "village"]) [sum [incfood] of workers with [current-location = "village"]] [0]</metric>
+    <metric>ifelse-value (any? workers with [current-location = "village"]) [sum [incsave] of workers with [current-location = "village"]] [0]</metric>
+    <metric>ifelse-value (any? workers with [current-location = "village"]) [sum [income] of workers with [current-location = "village"]] [0]</metric>
+    <metric>ifelse-value (any? workers with [current-location = "city"]) [sum [savetransfer] of workers with [current-location = "city"]] [0]</metric>
+    <metric>ifelse-value (any? workers with [current-location = "city"]) [sum [incfood] of workers with [current-location = "city"]] [0]</metric>
+    <metric>ifelse-value (any? workers with [current-location = "city"]) [sum [incsave] of workers with [current-location = "city"]] [0]</metric>
+    <metric>ifelse-value (any? workers with [current-location = "city"]) [sum [income] of workers with [current-location = "city"]] [0]</metric>
+    <metric>count workers with [starving? = true]</metric>
+    <metric>count workers with [starving? = true and current-location = "village"]</metric>
+    <metric>count workers with [starving? = true and current-location = "city"]</metric>
+    <metric>count workers with [starving? = true and status? != "migrating"]</metric>
+    <metric>mean [savings] of workers</metric>
+    <metric>ifelse-value (any? workers with [current-location = "village"]) [mean [savings] of workers with [current-location = "village"]] [0]</metric>
+    <metric>ifelse-value (any? workers with [current-location = "city"]) [mean [savings] of workers with [current-location = "city"]] [0]</metric>
+    <metric>sum [workproduction] of owners with [producegood? = "wheat"]</metric>
+    <metric>sum [selfproduction + workproduction] of owners with [producegood? = "wheat"]</metric>
+    <metric>diag-w-residuo</metric>
+    <metric>diag-g-residuo</metric>
+    <metric>diag-w-mkt-shortfall</metric>
+    <metric>diag-w-sell-excess</metric>
+    <metric>diag-mig-out-vc</metric>
+    <metric>diag-mig-out-vv</metric>
+    <metric>diag-mig-out-cv</metric>
+    <metric>diag-mig-out-cc</metric>
+    <metric>diag-mig-arr</metric>
+    <enumeratedValueSet variable="seed-run">
+      <value value="-1" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="net-scale">
+      <value value="100" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="unit-scale">
+      <value value="7" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="total-workers">
+      <value value="1000" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="average-output">
+      <value value="58" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="production-capacity">
+      <value value="11.6" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="wage-per-unit">
+      <value value="0.25" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="MPC-Food">
+      <value value="0.9" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="MPC-Good">
+      <value value="0.05" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="min-consumption">
+      <value value="1" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="buffer-stock">
+      <value value="10" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="migration-speed">
+      <value value="5" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="trials?">
+      <value value="5" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="price-smoothing">
+      <value value="0.25" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="init-urban-share">
+      <value value="0.25" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="init-worker-savings">
+      <value value="0" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="shock-tick">
+      <value value="2160" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="shock-size">
+      <value value="0.7" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="recovery-ticks">
+      <value value="720" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="mig-per-tick">
+      <value value="8" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="release-frac">
+      <value value="0.8" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="price-updates-per-tick">
+      <value value="2" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="demand-incl-selfcons">
+      <value value="1" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="fix-buy-debit">
+      <value value="0" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="fix-sell-cap">
+      <value value="0" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="fix-buy-ration">
+      <value value="0" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="enable-trace">
+      <value value="1" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="trace-id">
+      <value value="1304" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="selfprod-mode">
+      <value value="&quot;fixed&quot;" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="wage-mode">
+      <value value="&quot;physical&quot;" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="demand-floor-mode">
+      <value value="&quot;1day&quot;" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="consume-divisor-mode">
+      <value value="&quot;delta&quot;" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="savings-draw-mode">
+      <value value="&quot;unlimited&quot;" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="sell-mode">
+      <value value="&quot;step_2_1&quot;" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="export-price-mode">
+      <value value="&quot;reserve&quot;" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="mig-norm-mode">
+      <value value="&quot;inherited&quot;" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="enable-graphs-set1?">
+      <value value="false" />
+    </enumeratedValueSet>
+    <enumeratedValueSet variable="enable-graphs-set2?">
+      <value value="false" />
+    </enumeratedValueSet>
+  </experiment>
+</experiments>
