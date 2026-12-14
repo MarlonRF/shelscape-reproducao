@@ -1,7 +1,7 @@
 """Roda uma tentativa em NetLogo (modelo de 2017 com o mundo de 2014) e converte a saída para o formato comum.
 
-Precisa do NetLogo 6.4.0. A variável de ambiente NETLOGO_DIR aponta para a pasta que contém
-NetLogo_Console.exe (padrão: %LOCALAPPDATA%/NetLogo-6.4.0/PFiles/NetLogo 6.4.0).
+Precisa do NetLogo 6.4.0 no Windows. A pasta que contém NetLogo_Console.exe é procurada na variável de
+ambiente NETLOGO_DIR, depois em C:/Program Files/NetLogo 6.4.0 e em %LOCALAPPDATA%/NetLogo-6.4.0/PFiles/NetLogo 6.4.0.
 """
 
 import os
@@ -52,13 +52,23 @@ def converter(pasta, pares: list) -> None:
     salvar(pasta, empilhar(rodadas), np.arange(rodadas[0]["parcela_rural"].size) - DIA_DA_ENCHENTE)
 
 
+def pasta_do_netlogo() -> Path:
+    candidatas = [os.environ.get("NETLOGO_DIR"), Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "NetLogo 6.4.0",
+                  Path(os.environ.get("LOCALAPPDATA", "")) / "NetLogo-6.4.0/PFiles/NetLogo 6.4.0"]
+    for c in candidatas:
+        if c and (Path(c) / "NetLogo_Console.exe").exists():
+            return Path(c)
+    raise SystemExit("NetLogo 6.4.0 não encontrado. Instale-o ou aponte a variável NETLOGO_DIR para a pasta que contém "
+                     "NetLogo_Console.exe. Veja netlogo/README.md.")
+
+
 def rodar(pasta) -> None:
     """Gera o modelo, roda o experimento de `pasta/experimento.xml` e grava `series.npz`."""
     pasta = Path(pasta).resolve()
+    netlogo = pasta_do_netlogo()
     trabalho = pasta / "_trabalho"
     gerar_config_2014(destino=trabalho)
     nome = ET.parse(pasta / "experimento.xml").find("experiment").get("name")
-    netlogo = Path(os.environ.get("NETLOGO_DIR") or Path(os.environ["LOCALAPPDATA"]) / "NetLogo-6.4.0/PFiles/NetLogo 6.4.0")
     # O modelo lê os arquivos do mapa pelo caminho relativo: roda de dentro da pasta dele.
     subprocess.run([str(netlogo / "NetLogo_Console.exe"), "--headless", "--model", ARQUIVO_MODELO_2014,
                     "--setup-file", str(pasta / "experimento.xml"), "--experiment", nome,

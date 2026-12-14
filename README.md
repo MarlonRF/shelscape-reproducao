@@ -49,21 +49,113 @@ netlogo/               o programa dos autores de 2017 (intacto) e a versão com 
 tests/                 testes do código comum
 ```
 
-## Como rodar
+## Como instalar e rodar
 
-Precisa de Python 3.11 ou mais novo.
+### O que você precisa
+
+| Programa | Para quê | É obrigatório? |
+|---|---|---|
+| [Python](https://www.python.org/downloads/) 3.11 ou mais novo | Tudo: relatórios, testes e as simulações em Python | Sim |
+| [Git](https://git-scm.com/downloads) | Baixar o repositório | Não. Dá para baixar o ZIP pelo botão "Code" do GitHub |
+| [NetLogo 6.4.0](netlogo/README.md) | Rodar de novo as simulações das tentativas 3 e 4 | Não. Os resultados delas já estão guardados |
+| Jupyter | Abrir os notebooks das tentativas 1 e 2 para ler | Não. Os `rodar.py` executam os notebooks sem ele |
+
+### As bibliotecas de Python
+
+| Biblioteca | Para quê |
+|---|---|
+| `numpy` | As contas e o arquivo de resultados `series.npz` |
+| `pandas` | Tabelas, nas tentativas 1 e 2 e na leitura da saída do NetLogo |
+| `matplotlib` | Os gráficos dos relatórios e do placar |
+| `pytest` | Os testes |
+
+As três primeiras estão declaradas em [pyproject.toml](pyproject.toml) e são instaladas pelo passo 3 abaixo. Nada mais é preciso.
+
+Testado com Python 3.11 em duas combinações de versões: `numpy` 1.26, `pandas` 2.3 e `matplotlib` 3.7; e `numpy` 2.4, `pandas` 3.1 e `matplotlib` 3.11, as mais novas em dezembro de 2026.
+
+### Passo a passo
+
+Os comandos são digitados no terminal (no Windows, o PowerShell ou o Prompt de Comando).
+
+**1. Baixe o repositório e entre na pasta.**
 
 ```
-pip install -e .
-python -m shelscape.comparar        # refaz todos os relatórios e o placar, em segundos
-python -m pytest                    # testes
+git clone https://github.com/MarlonRF/shelscape-reproducao.git
+cd shelscape-reproducao
 ```
 
-Os relatórios são refeitos a partir do `series.npz` guardado em cada tentativa, sem rodar nenhuma simulação. Esse arquivo é o resultado da simulação daquela tentativa: os números de cada curva, dia a dia e rodada a rodada ([o que é e como abrir](tentativas/README.md#o-formato-comum-seriesnpz)). Para rodar a simulação de uma tentativa, use o `rodar.py` dela (a seção "Como reproduzir" de cada relatório diz quanto tempo leva). As tentativas 3 e 4 precisam do NetLogo 6.4.0.
+**2. Crie um ambiente virtual** (recomendado). Ele guarda as bibliotecas deste projeto separadas das do resto do computador.
+
+```
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+source .venv/bin/activate       # Linux e macOS
+```
+
+**3. Instale as bibliotecas e o código comum.**
+
+```
+pip install -e . pytest
+```
+
+O `-e .` instala o pacote `shelscape`, que está em `src/`, junto com `numpy`, `pandas` e `matplotlib`. Depois disso, os comandos `python -m shelscape...` funcionam de qualquer pasta, e o que você mudar em `src/` vale na hora, sem reinstalar.
+
+**4. Confira a instalação.**
+
+```
+python -m pytest
+```
+
+Deve terminar com `5 passed`, em poucos segundos.
+
+**5. Refaça os relatórios e o placar.**
+
+```
+python -m shelscape.comparar
+```
+
+Leva alguns segundos e imprime o erro médio de cada tentativa:
+
+```
+01_python_texto_do_artigo: erro médio 19,1%
+02_python_novos_parametros: erro médio 15,9%
+03_netlogo_2017_calibrado: erro médio 11,1%
+04_m1_quatro_regras: erro médio 8,8%
+04b_m1_em_python: erro médio 9,7%
+05_m2_sem_alimento_criado: erro médio 57,6%
+06_despensa_primeiro: erro médio 8,4%
+```
+
+Esse comando não roda nenhuma simulação. Ele lê o `series.npz` guardado em cada tentativa, que é o resultado da simulação dela: os números de cada curva, dia a dia e rodada a rodada ([o que é e como abrir](tentativas/README.md#o-formato-comum-seriesnpz)). Com isso ele reescreve o `RELATORIO.md` e as `figuras/` de cada tentativa, o [PLACAR.md](PLACAR.md) e o `placar.png`.
+
+**6. Rode a simulação de uma tentativa** (opcional).
+
+```
+python tentativas/06_despensa_primeiro/rodar.py
+python -m shelscape.comparar tentativas/06_despensa_primeiro
+```
+
+O primeiro comando refaz o `series.npz` da tentativa. O segundo refaz o relatório dela e o placar.
+
+| Tentativa | Programa | Tempo do `rodar.py` |
+|---|---|---|
+| 1 e 2 | Python (executa o notebook da pasta) | Cerca de 1 minuto cada |
+| 3 e 4 | NetLogo 6.4.0 | Cerca de 9 minutos cada |
+| 4b, 5 e 6 | Python (`src/shelscape/motor.py`) | Cerca de 2 minutos cada |
+
+Cada `rodar.py` faz dez rodadas da simulação. Os tempos foram medidos num computador com 12 núcleos; as tentativas 3 a 6 rodam as dez rodadas em paralelo.
+
+### Se der erro
+
+| Mensagem | Causa | O que fazer |
+|---|---|---|
+| `No module named 'shelscape'` | O passo 3 não foi feito, ou o ambiente virtual não está ativo | Ative o ambiente (passo 2) e repita o passo 3 |
+| `No module named pytest` | O `pytest` não foi instalado | `pip install pytest` |
+| `NetLogo 6.4.0 não encontrado`, nas tentativas 3 e 4 | O NetLogo 6.4.0 não está instalado, ou está em outra pasta | Veja [netlogo/README.md](netlogo/README.md) |
 
 ## Como criar a sua tentativa
 
-Copie a pasta [`tentativas/_modelo`](tentativas/_modelo), que parte do M1 em Python, mude um parâmetro ou uma regra, rode dois comandos e a sua tentativa aparece no placar, com um relatório igual ao das outras. O passo a passo e o formato estão em [tentativas/README.md](tentativas/README.md).
+Copie a pasta [`tentativas/_modelo`](tentativas/_modelo), que parte do M1 em Python, mude um parâmetro ou uma regra, rode dois comandos e a sua tentativa aparece no placar, com um relatório igual ao das outras. O passo a passo, com um exemplo e a lista do que dá para mudar, está em [tentativas/README.md](tentativas/README.md).
 
 ## Créditos
 
