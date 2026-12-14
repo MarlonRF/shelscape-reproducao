@@ -40,6 +40,7 @@ Todos os números, lado a lado, estão no [PLACAR.md](PLACAR.md).
 
 ```
 README.md              esta página
+LICENSE                licença MIT (não cobre a pasta netlogo/)
 PLACAR.md, placar.png  todas as tentativas lado a lado (gerados)
 docs/                  as inconsistências do artigo e a regra de comparação
 dados/                 os pontos lidos dos gráficos do artigo
@@ -161,3 +162,9 @@ Copie a pasta [`tentativas/_modelo`](tentativas/_modelo), que parte do M1 em Pyt
 
 - Artigo reproduzido: Naqvi, A. A.; Rehm, M. (2014). "A multi-agent model of a low income economy: simulating the distributional effects of natural disasters". *Journal of Economic Interaction and Coordination*, 9(2), 275–309.
 - Código usado como base nas tentativas 3 e 4, em [netlogo/original_2017](netlogo/original_2017), sem alteração: Naqvi, A. (2017). "Deep Impact: Geo-simulations as a policy toolkit for natural disasters". *World Development*. doi:10.1016/j.worlddev.2017.05.015.
+
+## Licença
+
+O código e os textos deste repositório estão sob a licença MIT ([LICENSE](LICENSE)): pode usar, copiar e modificar, mantendo o aviso de autoria.
+
+**A exceção é a pasta [netlogo/](netlogo/).** O programa em `netlogo/original_2017` é dos autores do modelo, que não informam uma licença e pedem a citação do artigo de 2017 a quem o usar. O de `netlogo/config_2014` é gerado a partir dele. A licença MIT não cobre esses arquivos.
