@@ -58,6 +58,8 @@ Que as regras dos autores, e não os parâmetros, produzissem o calendário do a
 - **A crise fica funda demais.** O consumo mínimo é de 749 kcal (artigo: 919), a renda cai 66% (artigo: 59%) e a população rural desce a 37% (artigo: 44%).
 - **Preço e migração seguem ruins.** O preço cai nos primeiros dias antes de subir. A volta dos migrantes para as vilas vem na data certa, com um terço do tamanho.
 
+**Por quê.** A crise funda demais vem, em boa parte, de a produção própria do proprietário rural não cair com a enchente: isso foi medido na busca da tentativa 4, onde mudar essa regra foi a única mudança com efeito claro. Para o preço e a migração, as regras envolvidas foram conferidas no código, mas o efeito de cada uma é hipótese. A tabela está na [tentativa 4](../04_m1_quatro_regras/RELATORIO.md).
+
 **O que aprendemos.** As regras importam mais que os parâmetros.
 
 **Próxima pergunta.** Que regras do código de 2017 precisam mudar para a crise ter o tamanho publicado? É a [tentativa 4](../04_m1_quatro_regras/RELATORIO.md).
@@ -69,4 +71,4 @@ python tentativas/03_netlogo_2017_calibrado/rodar.py
 python -m shelscape.comparar tentativas/03_netlogo_2017_calibrado
 ```
 
-`rodar.py` precisa do NetLogo 6.4.0 e faz dez rodadas (sementes 100 a 109) de 3.600 dias, bem mais demoradas que as das tentativas em Python. O `series.npz` desta pasta vem dessas dez rodadas, feitas em 13 de dezembro de 2026 com o mesmo modelo e o mesmo `experimento.xml`. **Não conferido:** o `rodar.py` em si ainda não foi executado de ponta a ponta, porque a máquina em que o repositório foi montado não tem o NetLogo. A partir desta tentativa, as faixas da Figura 12 são os percentis 20, 40, 60, 80 e o máximo de cada dia, como nos gráficos do próprio código de 2017, e a Figura 13 mostra quem está em viagem, como no artigo.
+`rodar.py` precisa do NetLogo 6.4.0 e leva cerca de nove minutos: dez rodadas (sementes 100 a 109) de 3.600 dias. O `series.npz` desta pasta vem de rodadas feitas em 13 de dezembro de 2026. **Conferido** em 14 de dezembro de 2026: executado de novo, em outra máquina, o `rodar.py` reproduz as dez rodadas sem nenhuma diferença. A partir desta tentativa, as faixas da Figura 12 são os percentis 20, 40, 60, 80 e o máximo de cada dia, como nos gráficos do próprio código de 2017, e a Figura 13 mostra quem está em viagem, como no artigo.

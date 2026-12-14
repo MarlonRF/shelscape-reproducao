@@ -18,7 +18,7 @@ Os mesmos resultados da tentativa 4, a menos das diferenças de sorteio entre os
 
 ## 4. Resultado
 
-**Nota: 9,7.** Zero seria igual ao artigo; 22,3 é a nota de quem finge que a enchente não aconteceu. A tentativa de origem (4 · M1) teve 8,8.
+**Erro médio: 9,7% da altura dos gráficos.** Zero seria igual ao artigo; 22,3% é o erro de quem finge que a enchente não aconteceu. A tentativa de origem (4 · M1) teve 8,8%.
 
 Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas desta tentativa. A faixa azul clara vai da menor à maior rodada.
 
@@ -38,24 +38,29 @@ Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas dest
 
 ![Figura 13 do artigo: pessoas migrando, por direção](figuras/fig13.png)
 
-### Distância a cada gráfico do artigo
+### Erro médio em cada gráfico do artigo
 
-Em % da altura do eixo do gráfico. Quanto menor, mais perto do artigo.
+A primeira coluna de números é o erro desta tentativa na unidade do próprio gráfico. As outras estão em % da altura do eixo, para que gráficos diferentes possam ser comparados. Quanto menor, mais perto do artigo.
 
-| Gráfico do artigo | Sem enchente (régua) | Origem: 4 · M1 | Esta tentativa |
-|---|---:|---:|---:|
-| Fig. 11a · Renda | 38,7 | 11,7 | 12,1 |
-| Fig. 11b · Consumo de alimento | 49,7 | 13,3 | 13,5 |
-| Fig. 11c · Preço do alimento | 25,7 | 20,9 | 21,2 |
-| Fig. 11d · População rural | 37,5 | 15,6 | 15,7 |
-| Fig. 11e · Consumo pago com poupança | 22,2 | 5,4 | 5,6 |
-| Fig. 11f · Trabalhadores com fome | 27,6 | 9,8 | 13,3 |
-| Fig. 11g · Renda poupada | 44,0 | 11,7 | 12,3 |
-| Fig. 11h · Poupança acumulada | 52,9 | 4,3 | 4,2 |
-| Fig. 12a · Renda por faixa | 21,6 | 8,0 | 9,9 |
-| Fig. 12b · Consumo por faixa | 21,7 | 7,5 | 9,4 |
-| Fig. 13 · Migração | 7,9 | 7,1 | 7,1 |
-| **Nota (média das três figuras)** | 22,3 | 8,8 | 9,7 |
+O erro médio geral é a última linha: a média das três linhas de figura acima dela. A regra, com um exemplo de conta, está em [como comparamos](../../docs/como_comparamos.md).
+
+| Gráfico do artigo | Esta tentativa, na unidade do gráfico | Sem enchente (régua) | Origem: 4 · M1 | Esta tentativa |
+|---|---:|---:|---:|---:|
+| Fig. 11a · Renda | 0,024 dólar por dia | 38,7 | 11,7 | 12,1 |
+| Fig. 11b · Consumo de alimento | 203 kcal por dia | 49,7 | 13,3 | 13,5 |
+| Fig. 11c · Preço do alimento | 0,042 dólar por kg | 25,7 | 20,9 | 21,2 |
+| Fig. 11d · População rural | 6,3 pontos | 37,5 | 15,6 | 15,7 |
+| Fig. 11e · Consumo pago com poupança | 3,3 pontos | 22,2 | 5,4 | 5,6 |
+| Fig. 11f · Trabalhadores com fome | 13,3 pontos | 27,6 | 9,8 | 13,3 |
+| Fig. 11g · Renda poupada | 0,98 pontos | 44,0 | 11,7 | 12,3 |
+| Fig. 11h · Poupança acumulada | 2,1 dólares | 52,9 | 4,3 | 4,2 |
+| Fig. 12a · Renda por faixa | 0,040 dólar por dia | 21,6 | 8,0 | 9,9 |
+| Fig. 12b · Consumo por faixa | 374 kcal por dia | 21,7 | 7,5 | 9,4 |
+| Fig. 13 · Migração | 0,28 pontos | 7,9 | 7,1 | 7,1 |
+| Figura 11 (média dos painéis medidos) | — | 37,3 | 11,6 | 12,2 |
+| Figura 12 (média dos painéis medidos) | — | 21,7 | 7,7 | 9,6 |
+| Figura 13 (1 painel) | — | 7,9 | 7,1 | 7,1 |
+| **Erro médio geral (média das três figuras)** | — | 22,3 | 8,8 | 9,7 |
 
 ## 5. Marcos da crise
 
@@ -85,7 +90,7 @@ Em % da altura do eixo do gráfico. Quanto menor, mais perto do artigo.
 **Quase igual à tentativa 4, com uma diferença na contagem da fome.**
 
 - **Consumo, renda, preço, poupança e migração coincidem.** O consumo mínimo é de 1.063 kcal, contra 1.061 no NetLogo.
-- **A fome média sai mais alta** (42% contra 37% em três anos), e por isso a nota é 9,7 e não 8,8. O consumo médio é quase o mesmo nos dois programas; o que muda é quantas pessoas ficam logo abaixo ou logo acima de 1.730 kcal. Muitos trabalhadores ficam a menos de 1 kcal do corte, e a contagem de "com fome" é sensível a isso.
+- **A fome média sai mais alta** (42% contra 37% em três anos), e por isso o erro médio é 9,7% e não 8,8%. O consumo médio é quase o mesmo nos dois programas; o que muda é quantas pessoas ficam logo abaixo ou logo acima de 1.730 kcal. Muitos trabalhadores ficam a menos de 1 kcal do corte, e a contagem de "com fome" é sensível a isso.
 
 **O que isso significa para tentativas novas.** Uma mudança testada em Python deve ser comparada com esta tentativa, e não com a 4. Comparar com a 4 misturaria o efeito da mudança com o da troca de programa.
 

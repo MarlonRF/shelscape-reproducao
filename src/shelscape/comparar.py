@@ -35,6 +35,8 @@ NOMES_PAINEL = {
 # Altura do eixo de cada gráfico do artigo, usada para pôr todas as distâncias na mesma escala.
 ALTURA_EIXO = {"11a": 0.20, "11b": 1500.0, "11c": 0.20, "11d": 40.0, "11e": 60.0, "11f": 100.0, "11g": 8.0,
                "11h": 50.0, "12a": 0.40, "12b": 4000.0, "13": 4.0}
+UNIDADE = {"11a": "dólar por dia", "11b": "kcal por dia", "11c": "dólar por kg", "11d": "pontos", "11e": "pontos",
+           "11f": "pontos", "11g": "pontos", "11h": "dólares", "12a": "dólar por dia", "12b": "kcal por dia", "13": "pontos"}
 FIG11 = [("11a", "renda_nominal", "a) Renda, USD/dia"), ("11b", "consumo_alimento", "b) Consumo, kcal/dia"),
          ("11c", "preco_alimento", "c) Preço, USD/kg"), ("11d", "parcela_rural", "d) População rural, %"),
          ("11e", "consumo_financiado_poupanca", "e) Pago com poupança, %"),
@@ -90,13 +92,19 @@ def ajustar(s: dict, dia: np.ndarray) -> dict:
 
 
 def erros(curv: dict) -> dict:
-    """Distância média ao gráfico do artigo, em % da altura do eixo, por painel; `nota` é a média das três figuras."""
+    """Erro médio (erro absoluto médio) em relação ao gráfico do artigo, em % da altura do eixo.
+
+    Por painel (média das suas curvas), por figura (`fig11`, `fig12`, `fig13`: média dos seus painéis)
+    e `geral` (média das três figuras). A conta passo a passo está em docs/como_comparamos.md.
+    """
     e = {p: [] for p in PAINEIS}
     for (p, n), (_, v) in alvos().items():
         if (p, n) in curv:
             e[p].append(100 * np.nanmean(np.abs(curv[p, n] - v)) / ALTURA_EIXO[p])
     e = {p: float(np.mean(v)) if v else np.nan for p, v in e.items()}
-    e["nota"] = float(np.mean([np.nanmean([e[p] for p in PAINEIS if p.startswith(f)]) for f in ("11", "12", "13")]))
+    for f in ("11", "12", "13"):
+        e["fig" + f] = float(np.nanmean([e[p] for p in PAINEIS if p.startswith(f)]))
+    e["geral"] = float(np.mean([e["fig11"], e["fig12"], e["fig13"]]))
     return e
 
 
@@ -231,11 +239,11 @@ def figuras(curv: dict, nome: str, destino: Path) -> list[tuple[str, str]]:
 
 
 def figura_placar(colunas: dict, arquivo: Path) -> None:
-    """Linhas: gráficos do artigo. Colunas: tentativas. Célula: distância ao artigo em % da altura do eixo."""
+    """Linhas: gráficos do artigo. Colunas: tentativas. Célula: erro médio em % da altura do eixo."""
     from matplotlib.colors import LinearSegmentedColormap
     mapa = LinearSegmentedColormap.from_list("azul", ["#f3f7fd", "#9cc3f2", AZUL, "#0d3f80"])
     mapa.set_bad("#eeeeee")
-    v = np.array([[e[p] for e in colunas.values()] for p in (*PAINEIS, "nota")])
+    v = np.array([[e[p] for e in colunas.values()] for p in (*PAINEIS, "geral")])
     fig, ax = plt.subplots(figsize=(3.2 + 1.5 * len(colunas), 6.4))
     ax.imshow(np.ma.masked_invalid(v), cmap=mapa, vmin=0, vmax=45, aspect="auto")
     for (i, j), valor in np.ndenumerate(v):
@@ -243,7 +251,7 @@ def figura_placar(colunas: dict, arquivo: Path) -> None:
         ax.text(j, i, texto, ha="center", va="center", fontsize=9.5 if np.isfinite(valor) else 8,
                 color=FRACO if np.isnan(valor) else "white" if valor > 24 else TINTA)
     ax.set_xticks(range(len(colunas)), [textwrap.fill(c, 14) for c in colunas], color=TINTA)
-    ax.set_yticks(range(len(v)), [*(f"Fig. {p} · {NOMES_PAINEL[p]}" for p in PAINEIS), "Nota (média das três figuras)"], color=TINTA)
+    ax.set_yticks(range(len(v)), [*(f"Fig. {p} · {NOMES_PAINEL[p]}" for p in PAINEIS), "Erro médio geral"], color=TINTA)
     ax.xaxis.tick_top()
     ax.tick_params(length=0)
     ax.set_xticks(np.arange(len(colunas)) - 0.5, minor=True)
@@ -269,10 +277,22 @@ def _tabela(cabecalho: list[str], linhas: list[list[str]]) -> str:
                       *("| " + " | ".join(linha) + " |" for linha in linhas)]) + "\n"
 
 
-def _tabela_erros(colunas: dict) -> str:
-    return _tabela(["Gráfico do artigo", *colunas],
-                   [[rotulo, *(num(e[p]) for e in colunas.values())] for p, rotulo in
-                    [*((p, f"Fig. {p} · {NOMES_PAINEL[p]}") for p in PAINEIS), ("nota", "**Nota (média das três figuras)**")]])
+def na_unidade(e: dict, p: str) -> str:
+    """O erro de um painel de volta à unidade do gráfico: 9,8% de um eixo de 100 pontos são 9,8 pontos."""
+    if p not in ALTURA_EIXO or np.isnan(e[p]):
+        return "—"
+    altura = ALTURA_EIXO[p]
+    return f"{num(e[p] * altura / 100, 3 if altura < 1 else 2 if altura < 10 else 0 if altura >= 1000 else 1)} {UNIDADE[p]}"
+
+
+def _tabela_erros(colunas: dict, desta: dict | None = None) -> str:
+    """Erros em % da altura do eixo. Com `desta`, a primeira coluna traz os dessa tentativa na unidade do gráfico."""
+    linhas = [*((p, f"Fig. {p} · {NOMES_PAINEL[p]}") for p in PAINEIS), ("fig11", "Figura 11 (média dos painéis medidos)"),
+              ("fig12", "Figura 12 (média dos painéis medidos)"), ("fig13", "Figura 13 (1 painel)"),
+              ("geral", "**Erro médio geral (média das três figuras)**")]
+    return _tabela(["Gráfico do artigo", *(["Esta tentativa, na unidade do gráfico"] if desta else []), *colunas],
+                   [[rotulo, *([na_unidade(desta, p)] if desta else []), *(num(e[p]) for e in colunas.values())]
+                    for p, rotulo in linhas])
 
 
 def _tabela_marcos(colunas: dict) -> str:
@@ -301,15 +321,21 @@ def relatorio(t: dict, todas: dict) -> None:
     pasta, origem = t["pasta"], todas.get(t.get("origem"))
     feitas = figuras(t["curv"], t["nome"], pasta / "figuras")
     regua_ = erros(regua())
-    b = ["## 4. Resultado\n", f"**Nota: {num(t['erros']['nota'])}.** Zero seria igual ao artigo; {num(regua_['nota'])} é a nota de quem "
-         "finge que a enchente não aconteceu." + (f" A tentativa de origem ({origem['nome']}) teve {num(origem['erros']['nota'])}." if origem else "") + "\n",
+    b = ["## 4. Resultado\n", f"**Erro médio: {num(t['erros']['geral'])}% da altura dos gráficos.** Zero seria igual ao artigo; "
+         f"{num(regua_['geral'])}% é o erro de quem finge que a enchente não aconteceu."
+         + (f" A tentativa de origem ({origem['nome']}) teve {num(origem['erros']['geral'])}%." if origem else "") + "\n",
          "Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas desta tentativa. "
          "A faixa azul clara vai da menor à maior rodada.\n"]
     for titulo, arquivo in feitas:
         b += [f"### {titulo}\n", f"![{titulo}](figuras/{arquivo})\n"]
     vizinhas = {f"Origem: {origem['nome']}": origem} if origem else {}
-    b += ["### Distância a cada gráfico do artigo\n", "Em % da altura do eixo do gráfico. Quanto menor, mais perto do artigo.\n",
-          _tabela_erros({"Sem enchente (régua)": regua_, **{k: v["erros"] for k, v in vizinhas.items()}, "Esta tentativa": t["erros"]}),
+    b += ["### Erro médio em cada gráfico do artigo\n",
+          "A primeira coluna de números é o erro desta tentativa na unidade do próprio gráfico. As outras estão em % da altura "
+          "do eixo, para que gráficos diferentes possam ser comparados. Quanto menor, mais perto do artigo.\n",
+          "O erro médio geral é a última linha: a média das três linhas de figura acima dela. A regra, com um exemplo de conta, "
+          "está em [como comparamos](../../docs/como_comparamos.md).\n",
+          _tabela_erros({"Sem enchente (régua)": regua_, **{k: v["erros"] for k, v in vizinhas.items()}, "Esta tentativa": t["erros"]},
+                        t["erros"]),
           "## 5. Marcos da crise\n",
           _tabela_marcos({"Artigo de 2014": marcos(*series_do_artigo()), **{k: v["marcos"] for k, v in vizinhas.items()},
                           "Esta tentativa": t["marcos"]})]
@@ -322,13 +348,16 @@ def placar(todas: dict) -> None:
     colunas = {"Sem enchente (régua)": erros(regua()), **{t["nome"]: t["erros"] for t in todas.values()}}
     figura_placar(colunas, RAIZ / "placar.png")
     texto = ["<!-- Gerado por `python -m shelscape.comparar`. Não edite este arquivo. -->", "# Placar das tentativas\n",
-             "Cada número é a distância média entre a tentativa e um gráfico do artigo, em % da altura do eixo. "
-             "Zero seria igual ao artigo. A primeira coluna é a régua: a nota de quem finge que a enchente não aconteceu. "
+             "Cada número é o erro médio de uma tentativa em um gráfico do artigo: a distância média entre as duas curvas, "
+             "em % da altura do eixo. Zero seria igual ao artigo. A primeira coluna é a régua: o erro de quem finge que a "
+             "enchente não aconteceu. "
              "A regra completa está em [docs/como_comparamos.md](docs/como_comparamos.md).\n",
-             "![Distância de cada tentativa a cada gráfico do artigo](placar.png)\n",
-             _tabela(["Tentativa", "Nota", "Relatório"], [[t["nome"], num(t["erros"]["nota"]), f"[{k}](tentativas/{k}/RELATORIO.md)"]
+             "![Erro médio de cada tentativa em cada gráfico do artigo](placar.png)\n",
+             _tabela(["Tentativa", "Erro médio, %", "Relatório"], [[t["nome"], num(t["erros"]["geral"]), f"[{k}](tentativas/{k}/RELATORIO.md)"]
                                                            for k, t in todas.items()]),
-             "## Distância a cada gráfico do artigo\n", _tabela_erros(colunas),
+             "## Erro médio em cada gráfico do artigo\n",
+             "Em % da altura do eixo. O erro médio geral é a última linha: a média das três linhas de figura acima dela.\n",
+             _tabela_erros(colunas),
              "## Antes da enchente e marcos da crise\n",
              _tabela_marcos({"Artigo de 2014": marcos(*series_do_artigo()), **{t["nome"]: t["marcos"] for t in todas.values()}})]
     (RAIZ / "PLACAR.md").write_text("\n".join(texto), encoding="utf8")
@@ -342,7 +371,7 @@ def main(argumentos: list[str]) -> None:
     pedidas = [Path(a).resolve().name for a in argumentos] or list(todas)
     for nome in pedidas:
         relatorio(todas[nome], todas)
-        print(f"{nome}: nota {num(todas[nome]['erros']['nota'])}")
+        print(f"{nome}: erro médio {num(todas[nome]['erros']['geral'])}%")
     placar(todas)
 
 

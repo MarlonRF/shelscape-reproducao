@@ -32,7 +32,7 @@ Que as equações do artigo, seguidas ao pé da letra, bastassem para refazer as
 - **A poupança some em dez dias.** No artigo, ela dura um ano.
 - **A saída das vilas é o que mais se aproxima.** A população rural chega a 42%, perto dos 44% do artigo, mas em um mês, e não em quatro.
 
-**O que aprendemos.** Quando o alimento é conservado, todos disputam ao mesmo tempo o pouco que resta. A poupança passa para os proprietários em duas semanas e não compra mais comida, porque a comida não existe. Os seis meses de consumo no mínimo que o artigo mostra exigem alimento que o texto não explica.
+**O que aprendemos.** Quando o alimento é conservado, todos disputam ao mesmo tempo o pouco que resta. A poupança passa para os proprietários em duas semanas e não compra mais comida, porque a comida não existe. Os seis meses de consumo no mínimo que o artigo mostra exigem alimento que o texto não explica. A disputa e a troca de mãos da poupança foram medidas nestas rodadas. A conclusão sobre o artigo é hipótese.
 
 **Próxima pergunta.** Outros parâmetros iniciais resolvem? É a [tentativa 2](../02_python_novos_parametros/RELATORIO.md).
 

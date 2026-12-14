@@ -23,7 +23,7 @@ Que as equações do artigo, seguidas ao pé da letra, bastassem para refazer as
 
 ## 4. Resultado
 
-**Nota: 19,1.** Zero seria igual ao artigo; 22,3 é a nota de quem finge que a enchente não aconteceu.
+**Erro médio: 19,1% da altura dos gráficos.** Zero seria igual ao artigo; 22,3% é o erro de quem finge que a enchente não aconteceu.
 
 Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas desta tentativa. A faixa azul clara vai da menor à maior rodada.
 
@@ -43,24 +43,29 @@ Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas dest
 
 ![Figura 13 do artigo: pessoas migrando, por direção](figuras/fig13.png)
 
-### Distância a cada gráfico do artigo
+### Erro médio em cada gráfico do artigo
 
-Em % da altura do eixo do gráfico. Quanto menor, mais perto do artigo.
+A primeira coluna de números é o erro desta tentativa na unidade do próprio gráfico. As outras estão em % da altura do eixo, para que gráficos diferentes possam ser comparados. Quanto menor, mais perto do artigo.
 
-| Gráfico do artigo | Sem enchente (régua) | Esta tentativa |
-|---|---:|---:|
-| Fig. 11a · Renda | 38,7 | 17,4 |
-| Fig. 11b · Consumo de alimento | 49,7 | 37,0 |
-| Fig. 11c · Preço do alimento | 25,7 | 56,2 |
-| Fig. 11d · População rural | 37,5 | 15,5 |
-| Fig. 11e · Consumo pago com poupança | 22,2 | — |
-| Fig. 11f · Trabalhadores com fome | 27,6 | 39,6 |
-| Fig. 11g · Renda poupada | 44,0 | 26,1 |
-| Fig. 11h · Poupança acumulada | 52,9 | 19,8 |
-| Fig. 12a · Renda por faixa | 21,6 | 14,3 |
-| Fig. 12b · Consumo por faixa | 21,7 | 19,6 |
-| Fig. 13 · Migração | 7,9 | 10,1 |
-| **Nota (média das três figuras)** | 22,3 | 19,1 |
+O erro médio geral é a última linha: a média das três linhas de figura acima dela. A regra, com um exemplo de conta, está em [como comparamos](../../docs/como_comparamos.md).
+
+| Gráfico do artigo | Esta tentativa, na unidade do gráfico | Sem enchente (régua) | Esta tentativa |
+|---|---:|---:|---:|
+| Fig. 11a · Renda | 0,035 dólar por dia | 38,7 | 17,4 |
+| Fig. 11b · Consumo de alimento | 555 kcal por dia | 49,7 | 37,0 |
+| Fig. 11c · Preço do alimento | 0,112 dólar por kg | 25,7 | 56,2 |
+| Fig. 11d · População rural | 6,2 pontos | 37,5 | 15,5 |
+| Fig. 11e · Consumo pago com poupança | — | 22,2 | — |
+| Fig. 11f · Trabalhadores com fome | 39,6 pontos | 27,6 | 39,6 |
+| Fig. 11g · Renda poupada | 2,09 pontos | 44,0 | 26,1 |
+| Fig. 11h · Poupança acumulada | 9,9 dólares | 52,9 | 19,8 |
+| Fig. 12a · Renda por faixa | 0,057 dólar por dia | 21,6 | 14,3 |
+| Fig. 12b · Consumo por faixa | 785 kcal por dia | 21,7 | 19,6 |
+| Fig. 13 · Migração | 0,40 pontos | 7,9 | 10,1 |
+| Figura 11 (média dos painéis medidos) | — | 37,3 | 30,2 |
+| Figura 12 (média dos painéis medidos) | — | 21,7 | 17,0 |
+| Figura 13 (1 painel) | — | 7,9 | 10,1 |
+| **Erro médio geral (média das três figuras)** | — | 22,3 | 19,1 |
 
 ## 5. Marcos da crise
 
@@ -94,7 +99,7 @@ Em % da altura do eixo do gráfico. Quanto menor, mais perto do artigo.
 - **A poupança some em dez dias.** No artigo, ela dura um ano.
 - **A saída das vilas é o que mais se aproxima.** A população rural chega a 42%, perto dos 44% do artigo, mas em um mês, e não em quatro.
 
-**O que aprendemos.** Quando o alimento é conservado, todos disputam ao mesmo tempo o pouco que resta. A poupança passa para os proprietários em duas semanas e não compra mais comida, porque a comida não existe. Os seis meses de consumo no mínimo que o artigo mostra exigem alimento que o texto não explica.
+**O que aprendemos.** Quando o alimento é conservado, todos disputam ao mesmo tempo o pouco que resta. A poupança passa para os proprietários em duas semanas e não compra mais comida, porque a comida não existe. Os seis meses de consumo no mínimo que o artigo mostra exigem alimento que o texto não explica. A disputa e a troca de mãos da poupança foram medidas nestas rodadas. A conclusão sobre o artigo é hipótese.
 
 **Próxima pergunta.** Outros parâmetros iniciais resolvem? É a [tentativa 2](../02_python_novos_parametros/RELATORIO.md).
 

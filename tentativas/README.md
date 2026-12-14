@@ -37,18 +37,42 @@ Todo `descricao.md` tem as mesmas partes, nesta ordem:
 
 <!-- resultados -->
 
-## 6. O que melhorou e o que continuou errado
+## 6. O que melhorou e o que continuou errado     (para cada diferença: a causa e o grau de certeza)
 ## 7. Como reproduzir
 ```
 
-No lugar de `<!-- resultados -->` entram as seções geradas: **4. Resultado** (a nota e os gráficos das Figuras 11, 12 e 13 contra o artigo) e **5. Marcos da crise** (artigo, tentativa de origem e a sua, lado a lado).
+No lugar de `<!-- resultados -->` entram as seções geradas: **4. Resultado** (o erro médio e os gráficos das Figuras 11, 12 e 13 contra o artigo) e **5. Marcos da crise** (artigo, tentativa de origem e a sua, lado a lado).
+
+Na seção 6, não basta dizer onde a tentativa difere do artigo: diga **por quê**, e com que grau de certeza. Use sempre uma destas três palavras:
+
+- **conferido no código**: a regra que causa a diferença foi lida no programa;
+- **medido**: uma rodada com e sem a regra mostrou o efeito;
+- **hipótese**: é uma suspeita, ainda sem teste.
 
 ## O formato comum: `series.npz`
 
-- `dia`: os dias, contados a partir da enchente (o dia 0 é o da enchente). Um ano tem 360 dias.
-- Uma matriz **rodadas × dias** para cada série da tabela abaixo.
+**O que é.** O `series.npz` é o resultado da simulação de uma tentativa: os números que viram as curvas azuis dos gráficos. `.npz` é o formato do NumPy (a biblioteca de números do Python) para guardar várias tabelas num arquivo só, compactado. Não abre no Excel nem num editor de texto; abre com Python.
 
-A função `shelscape.formato.salvar(pasta, series, dia)` grava o arquivo e guarda só de um ano antes a quatro anos depois da enchente.
+**Por que existe.** Rodar uma simulação leva de minutos a horas e, em alguns casos, pede o NetLogo. Com o resultado guardado, qualquer pessoa refaz os relatórios e o placar em segundos, e todas as tentativas são comparadas a partir do mesmo tipo de arquivo, venham de Python, de NetLogo ou de outro programa.
+
+**O que tem dentro.**
+
+- `dia`: os dias, contados a partir da enchente (o dia 0 é o da enchente). Um ano tem 360 dias.
+- Uma tabela para cada série da lista abaixo, com **uma linha por rodada e uma coluna por dia**. Com dez rodadas e 1.800 dias, cada tabela tem 10 × 1.800 números.
+
+**Como abrir.**
+
+```python
+import numpy as np
+
+z = np.load("tentativas/04_m1_quatro_regras/series.npz")
+print(z.files)                          # nomes das séries guardadas
+fome = z["trabalhadores_com_fome_average"]
+print(fome.shape)                       # (10, 1800): dez rodadas, 1.800 dias
+print(z["dia"][360], fome[:, 360])      # dia 0 (o da enchente) e a fome nesse dia em cada rodada
+```
+
+**Como gravar.** A função `shelscape.formato.salvar(pasta, series, dia)` grava o arquivo e guarda só de um ano antes a quatro anos depois da enchente.
 
 | Série | Unidade | Gráfico do artigo |
 |---|---|---|
@@ -65,7 +89,7 @@ A função `shelscape.formato.salvar(pasta, series, dia)` grava o arquivo e guar
 | `migracao_overall` **\*** | % dos trabalhadores migrando | 13 |
 | `migracao_vill_city`, `_vill_vill`, `_city_vill`, `_city_city` | idem, por direção | 13 |
 
-**\*** obrigatória. As oito séries da Figura 11 que terminam em `_average` (menos `parcela_rural`, que é uma só) também podem vir separadas, com `_villages` e `_cities` no lugar de `_average`. Série que a tentativa não mede fica de fora: o painel sai marcado "não medido" e não entra na nota.
+**\*** obrigatória. As oito séries da Figura 11 que terminam em `_average` (menos `parcela_rural`, que é uma só) também podem vir separadas, com `_villages` e `_cities` no lugar de `_average`. Série que a tentativa não mede fica de fora: o painel sai marcado "não medido" e não entra no erro médio.
 
 Renda, preço e poupança podem estar em qualquer unidade de dinheiro, porque a comparação os iguala ao nível do artigo antes da enchente ([como comparamos](../docs/como_comparamos.md)). Consumo e percentuais são comparados como estão.
 

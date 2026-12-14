@@ -44,7 +44,7 @@ Saber se a sequência do artigo (meses de consumo no mínimo, fome só depois) s
 - **O dinheiro sobra.** Os trabalhadores não conseguem gastar o que ganham, e os painéis de poupança saem do quadro.
 - **Renda e população rural ficam parecidas com o artigo.** Essas duas dependem pouco de quanto alimento chega ao mercado.
 
-A fome de M2 antes da enchente não vem de falta de produção, que é a mesma de M1. O preço não reage aos pedidos sem atendimento, e o alimento que não vai aos mercados locais é exportado: as exportações sobem de 0,77 para 1,26 mil kg por dia.
+A fome de M2 antes da enchente não vem de falta de produção, que é a mesma de M1. O preço não reage aos pedidos sem atendimento, e o alimento que não vai aos mercados locais é exportado: as exportações sobem de 0,77 para 1,26 mil kg por dia. Esses números foram medidos nas rodadas.
 
 **Com e sem enchente.** As mesmas rodadas, repetidas sem o choque:
 
@@ -55,7 +55,7 @@ A fome de M2 antes da enchente não vem de falta de produção, que é a mesma d
 | Consumo, kcal por dia | 2.781 | 2.051 | 1.558 | 1.041 |
 | Com fome, % | 0,3 | 33,6 | 48,5 | 74,2 |
 
-**O que aprendemos.** As duas tentativas que conservam o alimento (1 e 5) não reproduzem o artigo. As duas que o reproduzem (3 e 4) criam alimento. O mais provável é que os gráficos de 2014 tenham saído de um código com a mesma regra de compra. Não há como provar, porque esse código não é público.
+**O que aprendemos.** As duas tentativas que conservam o alimento (1 e 5) não reproduzem o artigo. As duas que o reproduzem (3 e 4) criam alimento. O mais provável é que os gráficos de 2014 tenham saído de um código com a mesma regra de compra. É hipótese: não há como provar, porque esse código não é público.
 
 **O que M2 não mostra.** M2 não foi calibrado e mantém a regra de exportação do código de 2017. Ele prova que o abastecimento precisa ser refeito. Não mede como seria a crise num modelo coerente.
 

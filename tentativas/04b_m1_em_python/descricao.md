@@ -24,7 +24,7 @@ Os mesmos resultados da tentativa 4, a menos das diferenças de sorteio entre os
 **Quase igual à tentativa 4, com uma diferença na contagem da fome.**
 
 - **Consumo, renda, preço, poupança e migração coincidem.** O consumo mínimo é de 1.063 kcal, contra 1.061 no NetLogo.
-- **A fome média sai mais alta** (42% contra 37% em três anos), e por isso a nota é 9,7 e não 8,8. O consumo médio é quase o mesmo nos dois programas; o que muda é quantas pessoas ficam logo abaixo ou logo acima de 1.730 kcal. Muitos trabalhadores ficam a menos de 1 kcal do corte, e a contagem de "com fome" é sensível a isso.
+- **A fome média sai mais alta** (42% contra 37% em três anos), e por isso o erro médio é 9,7% e não 8,8%. O consumo médio é quase o mesmo nos dois programas; o que muda é quantas pessoas ficam logo abaixo ou logo acima de 1.730 kcal. Muitos trabalhadores ficam a menos de 1 kcal do corte, e a contagem de "com fome" é sensível a isso.
 
 **O que isso significa para tentativas novas.** Uma mudança testada em Python deve ser comparada com esta tentativa, e não com a 4. Comparar com a 4 misturaria o efeito da mudança com o da troca de programa.
 

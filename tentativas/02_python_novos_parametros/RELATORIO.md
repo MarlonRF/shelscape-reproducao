@@ -20,7 +20,7 @@ Que o fracasso da tentativa 1 fosse questão de calibragem: com mais produção 
 
 ## 4. Resultado
 
-**Nota: 15,9.** Zero seria igual ao artigo; 22,3 é a nota de quem finge que a enchente não aconteceu. A tentativa de origem (1 · Python, texto do artigo) teve 19,1.
+**Erro médio: 15,9% da altura dos gráficos.** Zero seria igual ao artigo; 22,3% é o erro de quem finge que a enchente não aconteceu. A tentativa de origem (1 · Python, texto do artigo) teve 19,1%.
 
 Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas desta tentativa. A faixa azul clara vai da menor à maior rodada.
 
@@ -36,24 +36,29 @@ Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas dest
 
 ![Figura 13 do artigo: pessoas migrando, por direção](figuras/fig13.png)
 
-### Distância a cada gráfico do artigo
+### Erro médio em cada gráfico do artigo
 
-Em % da altura do eixo do gráfico. Quanto menor, mais perto do artigo.
+A primeira coluna de números é o erro desta tentativa na unidade do próprio gráfico. As outras estão em % da altura do eixo, para que gráficos diferentes possam ser comparados. Quanto menor, mais perto do artigo.
 
-| Gráfico do artigo | Sem enchente (régua) | Origem: 1 · Python, texto do artigo | Esta tentativa |
-|---|---:|---:|---:|
-| Fig. 11a · Renda | 38,7 | 17,4 | 16,6 |
-| Fig. 11b · Consumo de alimento | 49,7 | 37,0 | 33,1 |
-| Fig. 11c · Preço do alimento | 25,7 | 56,2 | 15,9 |
-| Fig. 11d · População rural | 37,5 | 15,5 | 13,6 |
-| Fig. 11e · Consumo pago com poupança | 22,2 | — | 14,9 |
-| Fig. 11f · Trabalhadores com fome | 27,6 | 39,6 | 38,7 |
-| Fig. 11g · Renda poupada | 44,0 | 26,1 | 25,6 |
-| Fig. 11h · Poupança acumulada | 52,9 | 19,8 | 17,1 |
-| Fig. 12a · Renda por faixa | 21,6 | 14,3 | — |
-| Fig. 12b · Consumo por faixa | 21,7 | 19,6 | 17,4 |
-| Fig. 13 · Migração | 7,9 | 10,1 | 8,2 |
-| **Nota (média das três figuras)** | 22,3 | 19,1 | 15,9 |
+O erro médio geral é a última linha: a média das três linhas de figura acima dela. A regra, com um exemplo de conta, está em [como comparamos](../../docs/como_comparamos.md).
+
+| Gráfico do artigo | Esta tentativa, na unidade do gráfico | Sem enchente (régua) | Origem: 1 · Python, texto do artigo | Esta tentativa |
+|---|---:|---:|---:|---:|
+| Fig. 11a · Renda | 0,033 dólar por dia | 38,7 | 17,4 | 16,6 |
+| Fig. 11b · Consumo de alimento | 497 kcal por dia | 49,7 | 37,0 | 33,1 |
+| Fig. 11c · Preço do alimento | 0,032 dólar por kg | 25,7 | 56,2 | 15,9 |
+| Fig. 11d · População rural | 5,4 pontos | 37,5 | 15,5 | 13,6 |
+| Fig. 11e · Consumo pago com poupança | 8,9 pontos | 22,2 | — | 14,9 |
+| Fig. 11f · Trabalhadores com fome | 38,7 pontos | 27,6 | 39,6 | 38,7 |
+| Fig. 11g · Renda poupada | 2,05 pontos | 44,0 | 26,1 | 25,6 |
+| Fig. 11h · Poupança acumulada | 8,6 dólares | 52,9 | 19,8 | 17,1 |
+| Fig. 12a · Renda por faixa | — | 21,6 | 14,3 | — |
+| Fig. 12b · Consumo por faixa | 695 kcal por dia | 21,7 | 19,6 | 17,4 |
+| Fig. 13 · Migração | 0,33 pontos | 7,9 | 10,1 | 8,2 |
+| Figura 11 (média dos painéis medidos) | — | 37,3 | 30,2 | 21,9 |
+| Figura 12 (média dos painéis medidos) | — | 21,7 | 17,0 | 17,4 |
+| Figura 13 (1 painel) | — | 7,9 | 10,1 | 8,2 |
+| **Erro médio geral (média das três figuras)** | — | 22,3 | 19,1 | 15,9 |
 
 ## 5. Marcos da crise
 
@@ -95,6 +100,8 @@ Em % da altura do eixo do gráfico. Quanto menor, mais perto do artigo.
 | Poupança | Limitada, ou gasta de uma vez | Usada sem limite para pagar o mínimo de 1 kg por dia |
 | Mercado | Vende o que chega no dia | Guarda estoque e libera 80% por dia |
 | Preço | Salta com a relação entre procura e oferta | Ajusta-se aos poucos, um quarto da diferença por vez |
+
+As quatro diferenças foram conferidas no código. Que sejam elas a causa do calendário errado é hipótese, testada na tentativa 3.
 
 **Próxima pergunta.** O código dos autores refaz o artigo? É a [tentativa 3](../03_netlogo_2017_calibrado/RELATORIO.md).
 

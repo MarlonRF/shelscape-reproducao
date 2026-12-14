@@ -2,7 +2,7 @@
 
 Este anexo registra como as quatro regras de M1 foram escolhidas e quão firme é a escolha. Os números vêm do material de trabalho original (sementes 0 a 9 para escolher, 100 a 109 para conferir) e **não são refeitos pelos comandos deste repositório**.
 
-Aqui a medida é o "escore": a mesma distância ao artigo usada na nota, dividida por 100 e calculada por uma regra um pouco diferente, que também iguala o consumo ao nível do artigo antes da enchente. Por isso M1 aparece com 0,091 neste anexo e com nota 8,8 no placar.
+Aqui a medida é o "escore": a mesma distância ao artigo usada no erro médio, dividida por 100 e calculada por uma regra um pouco diferente, que também iguala o consumo ao nível do artigo antes da enchente. Por isso M1 aparece com 0,091 neste anexo e com erro médio de 8,8% no placar.
 
 ## A busca
 

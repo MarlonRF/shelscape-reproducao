@@ -22,6 +22,10 @@ O que deveria melhorar, e em qual gráfico do artigo, se a ideia estiver certa. 
 
 O que os gráficos e a tabela de marcos mostram, o que se aprendeu e qual é a próxima pergunta.
 
+| Gráfico | O que difere do artigo | Por quê | Certeza |
+|---|---|---|---|
+| | | | conferido no código, medido ou hipótese |
+
 ## 7. Como reproduzir
 
 ```

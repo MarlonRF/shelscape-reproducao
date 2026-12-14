@@ -39,6 +39,8 @@ Que o fracasso da tentativa 1 fosse questão de calibragem: com mais produção 
 | Mercado | Vende o que chega no dia | Guarda estoque e libera 80% por dia |
 | Preço | Salta com a relação entre procura e oferta | Ajusta-se aos poucos, um quarto da diferença por vez |
 
+As quatro diferenças foram conferidas no código. Que sejam elas a causa do calendário errado é hipótese, testada na tentativa 3.
+
 **Próxima pergunta.** O código dos autores refaz o artigo? É a [tentativa 3](../03_netlogo_2017_calibrado/RELATORIO.md).
 
 ## 7. Como reproduzir

@@ -33,7 +33,7 @@ Saber se a sequência do artigo (meses de consumo no mínimo, fome só depois) s
 
 ## 4. Resultado
 
-**Nota: 57,6.** Zero seria igual ao artigo; 22,3 é a nota de quem finge que a enchente não aconteceu. A tentativa de origem (4b · M1 em Python) teve 9,7.
+**Erro médio: 57,6% da altura dos gráficos.** Zero seria igual ao artigo; 22,3% é o erro de quem finge que a enchente não aconteceu. A tentativa de origem (4b · M1 em Python) teve 9,7%.
 
 Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas desta tentativa. A faixa azul clara vai da menor à maior rodada.
 
@@ -53,24 +53,29 @@ Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas dest
 
 ![Figura 13 do artigo: pessoas migrando, por direção](figuras/fig13.png)
 
-### Distância a cada gráfico do artigo
+### Erro médio em cada gráfico do artigo
 
-Em % da altura do eixo do gráfico. Quanto menor, mais perto do artigo.
+A primeira coluna de números é o erro desta tentativa na unidade do próprio gráfico. As outras estão em % da altura do eixo, para que gráficos diferentes possam ser comparados. Quanto menor, mais perto do artigo.
 
-| Gráfico do artigo | Sem enchente (régua) | Origem: 4b · M1 em Python | Esta tentativa |
-|---|---:|---:|---:|
-| Fig. 11a · Renda | 38,7 | 12,1 | 9,5 |
-| Fig. 11b · Consumo de alimento | 49,7 | 13,5 | 70,8 |
-| Fig. 11c · Preço do alimento | 25,7 | 21,2 | 20,9 |
-| Fig. 11d · População rural | 37,5 | 15,7 | 6,4 |
-| Fig. 11e · Consumo pago com poupança | 22,2 | 5,6 | 18,2 |
-| Fig. 11f · Trabalhadores com fome | 27,6 | 13,3 | 52,4 |
-| Fig. 11g · Renda poupada | 44,0 | 12,3 | 494,3 |
-| Fig. 11h · Poupança acumulada | 52,9 | 4,2 | 526,8 |
-| Fig. 12a · Renda por faixa | 21,6 | 9,9 | 8,8 |
-| Fig. 12b · Consumo por faixa | 21,7 | 9,4 | 23,1 |
-| Fig. 13 · Migração | 7,9 | 7,1 | 7,0 |
-| **Nota (média das três figuras)** | 22,3 | 9,7 | 57,6 |
+O erro médio geral é a última linha: a média das três linhas de figura acima dela. A regra, com um exemplo de conta, está em [como comparamos](../../docs/como_comparamos.md).
+
+| Gráfico do artigo | Esta tentativa, na unidade do gráfico | Sem enchente (régua) | Origem: 4b · M1 em Python | Esta tentativa |
+|---|---:|---:|---:|---:|
+| Fig. 11a · Renda | 0,019 dólar por dia | 38,7 | 12,1 | 9,5 |
+| Fig. 11b · Consumo de alimento | 1.062 kcal por dia | 49,7 | 13,5 | 70,8 |
+| Fig. 11c · Preço do alimento | 0,042 dólar por kg | 25,7 | 21,2 | 20,9 |
+| Fig. 11d · População rural | 2,6 pontos | 37,5 | 15,7 | 6,4 |
+| Fig. 11e · Consumo pago com poupança | 10,9 pontos | 22,2 | 5,6 | 18,2 |
+| Fig. 11f · Trabalhadores com fome | 52,4 pontos | 27,6 | 13,3 | 52,4 |
+| Fig. 11g · Renda poupada | 39,55 pontos | 44,0 | 12,3 | 494,3 |
+| Fig. 11h · Poupança acumulada | 263,4 dólares | 52,9 | 4,2 | 526,8 |
+| Fig. 12a · Renda por faixa | 0,035 dólar por dia | 21,6 | 9,9 | 8,8 |
+| Fig. 12b · Consumo por faixa | 923 kcal por dia | 21,7 | 9,4 | 23,1 |
+| Fig. 13 · Migração | 0,28 pontos | 7,9 | 7,1 | 7,0 |
+| Figura 11 (média dos painéis medidos) | — | 37,3 | 12,2 | 149,9 |
+| Figura 12 (média dos painéis medidos) | — | 21,7 | 9,6 | 16,0 |
+| Figura 13 (1 painel) | — | 7,9 | 7,1 | 7,0 |
+| **Erro médio geral (média das três figuras)** | — | 22,3 | 9,7 | 57,6 |
 
 ## 5. Marcos da crise
 
@@ -105,7 +110,7 @@ Em % da altura do eixo do gráfico. Quanto menor, mais perto do artigo.
 - **O dinheiro sobra.** Os trabalhadores não conseguem gastar o que ganham, e os painéis de poupança saem do quadro.
 - **Renda e população rural ficam parecidas com o artigo.** Essas duas dependem pouco de quanto alimento chega ao mercado.
 
-A fome de M2 antes da enchente não vem de falta de produção, que é a mesma de M1. O preço não reage aos pedidos sem atendimento, e o alimento que não vai aos mercados locais é exportado: as exportações sobem de 0,77 para 1,26 mil kg por dia.
+A fome de M2 antes da enchente não vem de falta de produção, que é a mesma de M1. O preço não reage aos pedidos sem atendimento, e o alimento que não vai aos mercados locais é exportado: as exportações sobem de 0,77 para 1,26 mil kg por dia. Esses números foram medidos nas rodadas.
 
 **Com e sem enchente.** As mesmas rodadas, repetidas sem o choque:
 
@@ -116,7 +121,7 @@ A fome de M2 antes da enchente não vem de falta de produção, que é a mesma d
 | Consumo, kcal por dia | 2.781 | 2.051 | 1.558 | 1.041 |
 | Com fome, % | 0,3 | 33,6 | 48,5 | 74,2 |
 
-**O que aprendemos.** As duas tentativas que conservam o alimento (1 e 5) não reproduzem o artigo. As duas que o reproduzem (3 e 4) criam alimento. O mais provável é que os gráficos de 2014 tenham saído de um código com a mesma regra de compra. Não há como provar, porque esse código não é público.
+**O que aprendemos.** As duas tentativas que conservam o alimento (1 e 5) não reproduzem o artigo. As duas que o reproduzem (3 e 4) criam alimento. O mais provável é que os gráficos de 2014 tenham saído de um código com a mesma regra de compra. É hipótese: não há como provar, porque esse código não é público.
 
 **O que M2 não mostra.** M2 não foi calibrado e mantém a regra de exportação do código de 2017. Ele prova que o abastecimento precisa ser refeito. Não mede como seria a crise num modelo coerente.
 
