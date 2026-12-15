@@ -1,7 +1,7 @@
 <!-- Gerado por `python -m shelscape.comparar`. Não edite este arquivo. -->
 # Placar das tentativas
 
-Cada número é o erro médio de uma tentativa em um gráfico do artigo: a distância média entre as duas curvas, em % da altura do eixo. Zero seria igual ao artigo. A primeira coluna é a régua: o erro de quem finge que a enchente não aconteceu. A regra completa está em [docs/como_comparamos.md](docs/como_comparamos.md).
+Cada número é o erro médio de uma tentativa em um gráfico do artigo, isto é, a distância média entre as duas curvas, em porcentagem da altura do eixo. O valor 0 corresponderia a uma cópia perfeita do artigo. A primeira coluna é a régua: o erro de uma linha reta no nível anterior à enchente, como se ela não tivesse ocorrido. O cálculo completo está em [como comparamos](docs/como_comparamos.md).
 
 ![Erro médio de cada tentativa em cada gráfico do artigo](placar.png)
 
@@ -17,7 +17,7 @@ Cada número é o erro médio de uma tentativa em um gráfico do artigo: a dist�
 
 ## Erro médio em cada gráfico do artigo
 
-Em % da altura do eixo. O erro médio geral é a última linha: a média das três linhas de figura acima dela.
+Valores em porcentagem da altura do eixo. O erro médio geral, na última linha, é a média das três linhas de figura acima dela.
 
 | Gráfico do artigo | Sem enchente (régua) | 1 · Python, texto do artigo | 2 · Python, novos parâmetros | 3 · NetLogo de 2017 calibrado | 4 · M1 | 4b · M1 em Python | 5 · M2 | 6 · Despensa primeiro |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

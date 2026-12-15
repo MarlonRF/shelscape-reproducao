@@ -1,28 +1,28 @@
 <!-- nome: N · rótulo curto -->
 <!-- origem: 04b_m1_em_python -->
-# Tentativa N — título em uma linha
+# Tentativa N: título em uma linha
 
-## 1. O que é
+## 1. Descrição
 
-Em dois ou três parágrafos: a ideia, e por que vale testar.
+Em dois ou três parágrafos: a hipótese testada e a razão para testá-la.
 
-## 2. O que muda em relação à tentativa de origem
+## 2. Alterações em relação à tentativa de origem
 
-| Regra ou parâmetro | Na tentativa de origem | Nesta tentativa | Por quê |
+| Regra ou parâmetro | Na tentativa de origem | Nesta tentativa | Justificativa |
 |---|---|---|---|
 | | | | |
 
-## 3. O que esperávamos
+## 3. Resultado esperado
 
-O que deveria melhorar, e em qual gráfico do artigo, se a ideia estiver certa. Escreva antes de olhar o resultado.
+O que deveria se aproximar do artigo, e em qual gráfico, se a hipótese estiver correta. Escreva antes de observar o resultado.
 
 <!-- resultados -->
 
-## 6. O que melhorou e o que continuou errado
+## 6. Análise dos resultados
 
-O que os gráficos e a tabela de marcos mostram, o que se aprendeu e qual é a próxima pergunta.
+O que os gráficos e a tabela de marcos mostram, o que se aproximou do artigo, o que continuou diferente e qual é a próxima pergunta.
 
-| Gráfico | O que difere do artigo | Por quê | Certeza |
+| Gráfico | Diferença em relação ao artigo | Causa provável | Certeza |
 |---|---|---|---|
 | | | | conferido no código, medido ou hipótese |
 
@@ -33,4 +33,4 @@ python tentativas/NN_minha_tentativa/rodar.py
 python -m shelscape.comparar tentativas/NN_minha_tentativa
 ```
 
-Quantas rodadas, quais sementes, quanto tempo leva, e o que não foi rodado ou conferido.
+Número de rodadas, sementes, tempo de execução e o que não foi rodado ou conferido.

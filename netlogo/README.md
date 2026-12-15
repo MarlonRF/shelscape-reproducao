@@ -1,6 +1,6 @@
 # Arquivos do NetLogo
 
-O [NetLogo](https://www.netlogo.org/) é o programa em que os autores escreveram o modelo. Aqui ele só é necessário para **rodar de novo as simulações das tentativas 3 e 4**. Os resultados delas já estão guardados (`series.npz`), então relatórios, placar e testes funcionam sem ele.
+O [NetLogo](https://www.netlogo.org/) é o programa em que os autores escreveram o modelo. Neste repositório, ele só é necessário para **rodar de novo as simulações das tentativas 3 e 4**. Como os resultados dessas tentativas já estão guardados (`series.npz`), os relatórios, o placar e os testes funcionam sem ele.
 
 ## O que tem nesta pasta
 
@@ -9,7 +9,7 @@ O [NetLogo](https://www.netlogo.org/) é o programa em que os autores escreveram
 
 ## Como instalar o NetLogo 6.4.0
 
-Use a versão **6.4.0**: foi a única testada.
+Recomenda-se a versão **6.4.0**, a única testada.
 
 1. Baixe o instalador para Windows de 64 bits: https://downloads.netlogo.org/6.4.0/NetLogo-6.4.0-64.msi
 2. Instale com as opções padrão. O programa vai para `C:\Program Files\NetLogo 6.4.0`.
@@ -19,9 +19,9 @@ Use a versão **6.4.0**: foi a única testada.
 python tentativas/04_m1_quatro_regras/rodar.py
 ```
 
-Leva cerca de nove minutos e refaz o `series.npz` da tentativa. O NetLogo roda sem abrir janela.
+A execução leva cerca de nove minutos, refaz o `series.npz` da tentativa e não abre janelas.
 
-**Sem permissão de administrador**, dá para só extrair o instalador, sem instalar (PowerShell, na pasta onde está o arquivo baixado):
+**Sem permissão de administrador**, é possível apenas extrair o instalador (PowerShell, na pasta do arquivo baixado):
 
 ```
 msiexec /a NetLogo-6.4.0-64.msi /qn TARGETDIR="$env:LOCALAPPDATA\NetLogo-6.4.0"

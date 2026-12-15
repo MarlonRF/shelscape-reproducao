@@ -1,31 +1,31 @@
 <!-- Gerado por `python -m shelscape.comparar` a partir de descricao.md e series.npz. Não edite este arquivo. -->
-# Tentativa 1 — Python seguindo o texto do artigo
+# Tentativa 1: Python a partir do texto do artigo
 
-## 1. O que é
+## 1. Descrição
 
-Um programa em Python escrito só a partir das 23 equações e das tabelas do artigo, sem nenhum código dos autores. Está no notebook [naqvi_rehm_2014_shelscape.ipynb](naqvi_rehm_2014_shelscape.ipynb). As escolhas e críticas registradas na época estão em [criticas_e_achados.md](criticas_e_achados.md).
+Esta tentativa implementa o modelo em Python apenas a partir das 23 equações e das tabelas do artigo, sem nenhum código dos autores. O programa está no notebook [naqvi_rehm_2014_shelscape.ipynb](naqvi_rehm_2014_shelscape.ipynb), e as escolhas e críticas registradas durante a implementação estão em [criticas_e_achados.md](criticas_e_achados.md).
 
-## 2. O que muda em relação à tentativa de origem
+## 2. Alterações em relação à tentativa de origem
 
-É a primeira tentativa: o ponto de partida é o texto do artigo. Onde o texto é omisso ou não fecha ([inconsistências](../../docs/inconsistencias_artigo_2014.md)), o programa faz 16 escolhas declaradas. As que mais pesam:
+Por ser a primeira tentativa, o ponto de partida é o texto do artigo. Onde o texto é omisso ou inconsistente ([análise do artigo](../../docs/inconsistencias_artigo_2014.md)), o programa adota 16 escolhas declaradas. A tabela a seguir apresenta as de maior peso.
 
-| Ponto | O que o artigo diz | O que esta tentativa faz |
+| Aspecto | O que o artigo informa | O que esta tentativa adota |
 |---|---|---|
-| Falta de alimento no mercado | Não diz o que acontece | Mercado fechado: só se compra o que foi produzido. Na falta, cada comprador leva uma parte do que pediu |
-| Produção por proprietário | 8 kg por dia, que não alimentam a população | Mantém os 8 e reinterpreta a unidade de alimento (uma unidade vale cerca de 5,8 kg) |
+| Falta de alimento no mercado | Não informa o que acontece | Mercado fechado: só se compra o que foi produzido. Na falta, cada comprador recebe uma parte do que pediu |
+| Produção por proprietário | 8 kg por dia, insuficientes para alimentar a população | Mantém os 8 kg e reinterpreta a unidade de alimento (uma unidade equivale a cerca de 5,8 kg) |
 | Uso da poupança | A poupança paga o consumo mínimo | Sem limite de saque |
-| Pessoas que reavaliam onde morar | Não diz quantas por dia | 10% dos trabalhadores por dia |
-| Período antes da enchente | Não diz | 6 anos |
+| Trabalhadores que reavaliam onde morar | Não informa quantos por dia | 10% dos trabalhadores por dia |
+| Período anterior à enchente | Não informa | 6 anos |
 
-## 3. O que esperávamos
+## 3. Resultado esperado
 
-Que as equações do artigo, seguidas ao pé da letra, bastassem para refazer as Figuras 11, 12 e 13.
+Esperava-se que as equações do artigo, seguidas à risca, fossem suficientes para reproduzir as Figuras 11, 12 e 13.
 
-## 4. Resultado
+## 4. Resultados
 
-**Erro médio: 19,1% da altura dos gráficos.** Zero seria igual ao artigo; 22,3% é o erro de quem finge que a enchente não aconteceu.
+**Erro médio: 19,1% da altura dos gráficos.** O valor 0 corresponderia a uma cópia perfeita do artigo. A régua, uma linha reta no nível anterior à enchente, tem erro de 22,3%.
 
-Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas desta tentativa. A faixa azul clara vai da menor à maior rodada.
+Nos gráficos a seguir, a linha laranja representa o artigo, e a azul, a média das rodadas desta tentativa. A faixa azul clara vai da menor à maior rodada.
 
 ### Figura 11 do artigo: médias de todos os trabalhadores
 
@@ -45,9 +45,9 @@ Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas dest
 
 ### Erro médio em cada gráfico do artigo
 
-A primeira coluna de números é o erro desta tentativa na unidade do próprio gráfico. As outras estão em % da altura do eixo, para que gráficos diferentes possam ser comparados. Quanto menor, mais perto do artigo.
+A tabela a seguir apresenta o erro em cada painel. A primeira coluna numérica traz o erro desta tentativa na unidade do próprio gráfico; as demais, em porcentagem da altura do eixo, o que permite comparar gráficos diferentes. Quanto menor o valor, mais próxima a curva do artigo.
 
-O erro médio geral é a última linha: a média das três linhas de figura acima dela. A regra, com um exemplo de conta, está em [como comparamos](../../docs/como_comparamos.md).
+O erro médio geral, na última linha, é a média das três linhas de figura acima dela. O cálculo, com um exemplo, está em [como comparamos](../../docs/como_comparamos.md).
 
 | Gráfico do artigo | Esta tentativa, na unidade do gráfico | Sem enchente (régua) | Esta tentativa |
 |---|---:|---:|---:|
@@ -90,18 +90,18 @@ O erro médio geral é a última linha: a média das três linhas de figura acim
 | Migração média em 3,08 anos, % | 0,9 | 1,3 |
 
 
-## 6. O que melhorou e o que continuou errado
+## 6. Análise dos resultados
 
-**Fracassa.** Tudo o que no artigo leva meses aqui acontece em dias.
+A tentativa não reproduz o artigo: tudo o que no artigo leva meses ocorre, nesta simulação, em poucos dias.
 
-- **A fome é imediata.** O consumo médio cai abaixo de 1.730 kcal no dia 5. No artigo, isso leva perto de 140 dias. A fome chega a 100% no dia 19; no artigo, o pico é de 86% no dia 480.
-- **O preço explode.** Na primeira semana ele passa de 300 vezes o normal. O artigo mostra alta de 60%.
-- **A poupança some em dez dias.** No artigo, ela dura um ano.
-- **A saída das vilas é o que mais se aproxima.** A população rural chega a 42%, perto dos 44% do artigo, mas em um mês, e não em quatro.
+- **A fome é imediata.** O consumo médio cai abaixo de 1.730 kcal no dia 5, enquanto no artigo isso leva cerca de 140 dias. A fome atinge 100% dos trabalhadores no dia 19; no artigo, o pico é de 86%, no dia 480.
+- **O preço dispara.** Na primeira semana, ultrapassa 300 vezes o valor anterior à enchente, ao passo que o artigo mostra alta de 60%.
+- **A poupança se esgota em dez dias.** No artigo, ela dura cerca de um ano.
+- **A saída das vilas é o resultado mais próximo.** A população rural chega a 42%, perto dos 44% do artigo, mas em um mês, e não em quatro.
 
-**O que aprendemos.** Quando o alimento é conservado, todos disputam ao mesmo tempo o pouco que resta. A poupança passa para os proprietários em duas semanas e não compra mais comida, porque a comida não existe. Os seis meses de consumo no mínimo que o artigo mostra exigem alimento que o texto não explica. A disputa e a troca de mãos da poupança foram medidas nestas rodadas. A conclusão sobre o artigo é hipótese.
+Observa-se que, quando o alimento é conservado, todos os trabalhadores disputam ao mesmo tempo o pouco que resta. A poupança passa para os proprietários em duas semanas e deixa de comprar alimento, porque não há alimento disponível. Sendo assim, os seis meses de consumo próximo do mínimo mostrados pelo artigo exigem uma entrada de alimento que o texto não explica. A disputa e a transferência da poupança foram medidas nestas rodadas; a conclusão sobre o artigo é hipótese.
 
-**Próxima pergunta.** Outros parâmetros iniciais resolvem? É a [tentativa 2](../02_python_novos_parametros/RELATORIO.md).
+A próxima pergunta é se outros parâmetros iniciais resolvem o problema, o que é examinado na [tentativa 2](../02_python_novos_parametros/RELATORIO.md).
 
 ## 7. Como reproduzir
 
@@ -110,4 +110,4 @@ python tentativas/01_python_texto_do_artigo/rodar.py
 python -m shelscape.comparar tentativas/01_python_texto_do_artigo
 ```
 
-`rodar.py` executa o código do notebook sem alterá-lo: dez rodadas (sementes 0 a 9), cenário-base com enchente de 70%. Duas diferenças de medida em relação ao artigo: as cinco faixas da Figura 12 são grupos fixos, formados pela poupança de cada pessoa antes da enchente; e a mudança de localidade é instantânea, então a Figura 13 mostra quem se mudou no dia, em média móvel de 15 dias.
+O `rodar.py` executa o código do notebook sem alterá-lo, com dez rodadas (sementes 0 a 9) do cenário-base com enchente de 70%. Há duas diferenças de medida em relação ao artigo. As cinco faixas da Figura 12 são grupos fixos, formados pela poupança de cada trabalhador antes da enchente. Além disso, a mudança de localidade é instantânea; por isso, a Figura 13 mostra quem se mudou no dia, em média móvel de 15 dias.

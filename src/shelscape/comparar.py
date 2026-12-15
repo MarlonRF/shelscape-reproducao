@@ -321,18 +321,19 @@ def relatorio(t: dict, todas: dict) -> None:
     pasta, origem = t["pasta"], todas.get(t.get("origem"))
     feitas = figuras(t["curv"], t["nome"], pasta / "figuras")
     regua_ = erros(regua())
-    b = ["## 4. Resultado\n", f"**Erro médio: {num(t['erros']['geral'])}% da altura dos gráficos.** Zero seria igual ao artigo; "
-         f"{num(regua_['geral'])}% é o erro de quem finge que a enchente não aconteceu."
+    b = ["## 4. Resultados\n", f"**Erro médio: {num(t['erros']['geral'])}% da altura dos gráficos.** O valor 0 corresponderia a "
+         f"uma cópia perfeita do artigo. A régua, uma linha reta no nível anterior à enchente, tem erro de {num(regua_['geral'])}%."
          + (f" A tentativa de origem ({origem['nome']}) teve {num(origem['erros']['geral'])}%." if origem else "") + "\n",
-         "Nos gráficos, a linha laranja é o artigo e a azul é a média das rodadas desta tentativa. "
+         "Nos gráficos a seguir, a linha laranja representa o artigo, e a azul, a média das rodadas desta tentativa. "
          "A faixa azul clara vai da menor à maior rodada.\n"]
     for titulo, arquivo in feitas:
         b += [f"### {titulo}\n", f"![{titulo}](figuras/{arquivo})\n"]
     vizinhas = {f"Origem: {origem['nome']}": origem} if origem else {}
     b += ["### Erro médio em cada gráfico do artigo\n",
-          "A primeira coluna de números é o erro desta tentativa na unidade do próprio gráfico. As outras estão em % da altura "
-          "do eixo, para que gráficos diferentes possam ser comparados. Quanto menor, mais perto do artigo.\n",
-          "O erro médio geral é a última linha: a média das três linhas de figura acima dela. A regra, com um exemplo de conta, "
+          "A tabela a seguir apresenta o erro em cada painel. A primeira coluna numérica traz o erro desta tentativa na unidade "
+          "do próprio gráfico; as demais, em porcentagem da altura do eixo, o que permite comparar gráficos diferentes. Quanto "
+          "menor o valor, mais próxima a curva do artigo.\n",
+          "O erro médio geral, na última linha, é a média das três linhas de figura acima dela. O cálculo, com um exemplo, "
           "está em [como comparamos](../../docs/como_comparamos.md).\n",
           _tabela_erros({"Sem enchente (régua)": regua_, **{k: v["erros"] for k, v in vizinhas.items()}, "Esta tentativa": t["erros"]},
                         t["erros"]),
@@ -348,15 +349,16 @@ def placar(todas: dict) -> None:
     colunas = {"Sem enchente (régua)": erros(regua()), **{t["nome"]: t["erros"] for t in todas.values()}}
     figura_placar(colunas, RAIZ / "placar.png")
     texto = ["<!-- Gerado por `python -m shelscape.comparar`. Não edite este arquivo. -->", "# Placar das tentativas\n",
-             "Cada número é o erro médio de uma tentativa em um gráfico do artigo: a distância média entre as duas curvas, "
-             "em % da altura do eixo. Zero seria igual ao artigo. A primeira coluna é a régua: o erro de quem finge que a "
-             "enchente não aconteceu. "
-             "A regra completa está em [docs/como_comparamos.md](docs/como_comparamos.md).\n",
+             "Cada número é o erro médio de uma tentativa em um gráfico do artigo, isto é, a distância média entre as duas "
+             "curvas, em porcentagem da altura do eixo. O valor 0 corresponderia a uma cópia perfeita do artigo. A primeira "
+             "coluna é a régua: o erro de uma linha reta no nível anterior à enchente, como se ela não tivesse ocorrido. "
+             "O cálculo completo está em [como comparamos](docs/como_comparamos.md).\n",
              "![Erro médio de cada tentativa em cada gráfico do artigo](placar.png)\n",
              _tabela(["Tentativa", "Erro médio, %", "Relatório"], [[t["nome"], num(t["erros"]["geral"]), f"[{k}](tentativas/{k}/RELATORIO.md)"]
                                                            for k, t in todas.items()]),
              "## Erro médio em cada gráfico do artigo\n",
-             "Em % da altura do eixo. O erro médio geral é a última linha: a média das três linhas de figura acima dela.\n",
+             "Valores em porcentagem da altura do eixo. O erro médio geral, na última linha, é a média das três linhas de "
+             "figura acima dela.\n",
              _tabela_erros(colunas),
              "## Antes da enchente e marcos da crise\n",
              _tabela_marcos({"Artigo de 2014": marcos(*series_do_artigo()), **{t["nome"]: t["marcos"] for t in todas.values()}})]
